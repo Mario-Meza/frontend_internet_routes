@@ -14,8 +14,7 @@ import type {
 import { getToken, redirectToLogin } from "../utils/auth";
 
 export const API_URL =
-    import.meta.env.PUBLIC_API_URL ??
-    "http://127.0.0.1:8000/api/v1";
+    import.meta.env.PUBLIC_API_URL ?? "http://192.168.18.94/api/v1";
 
 export function getWebSocketUrl(technicianId: string, token: string): string {
     const base =

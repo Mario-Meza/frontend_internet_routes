@@ -255,7 +255,7 @@ import Layout from "../../layouts/Layout.astro";
         const submitButton = document.querySelector<HTMLButtonElement>("#submit");
         const errorContainer = document.querySelector<HTMLDivElement>("#error");
 
-        const API_URL = import.meta.env.PUBLIC_API_URL ?? "http://127.0.0.1:8000/api/v1";
+        const API_URL = import.meta.env.PUBLIC_API_URL ?? "http://192.168.18.94/api/v1";
 
         let selectedPhoto: File | null = null;
         let previewUrl: string | null = null;
