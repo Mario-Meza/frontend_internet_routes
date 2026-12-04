@@ -10,6 +10,7 @@ import {
     renderEmptyServicesState,
 } from "./route-detail/renderers";
 import { createServiceModalController } from "./route-detail/service-modal";
+import { connectAdminSocket } from "../utils/admin-ws";
 
 const routeTitle = document.querySelector<HTMLElement>("#route-title");
 const routeTechnician = document.querySelector<HTMLElement>("#route-technician");
@@ -230,3 +231,12 @@ async function loadData() {
 }
 
 void loadData();
+connectAdminSocket(async (event) => {
+    if (!routeId || event.route_id !== routeId) return;
+    try {
+        const updated = await getRoute(routeId);
+        handleRouteUpdated(updated);
+    } catch {
+        // Mantener estado actual si falla un refresco puntual
+    }
+});

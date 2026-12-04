@@ -15,6 +15,7 @@ import {
     getAvatarColor,
     getInitials,
 } from "../utils/format";
+import { connectAdminSocket } from "../utils/admin-ws";
 
 type TechnicianWithLegacyPhoto = Technician & {
     photo_url?: string | null;
@@ -412,4 +413,7 @@ export function initDashboard() {
 
     renderHeaderButtons();
     loadData();
+    connectAdminSocket(() => {
+        void loadData();
+    });
 }

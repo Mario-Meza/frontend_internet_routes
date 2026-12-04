@@ -167,6 +167,7 @@ import Layout from "../../layouts/Layout.astro";
             getAvatarColor,
             getInitials,
         } from "../../utils/format";
+        import { connectAdminSocket } from "../../utils/admin-ws";
 
         type TechnicianWithPhoto = Technician & { photo?: string | null };
 
@@ -468,12 +469,15 @@ import Layout from "../../layouts/Layout.astro";
                 loading?.classList.add("hidden");
 
                 if (routesData.length === 0) {
+                    container?.classList.add("hidden");
                     empty?.classList.remove("hidden");
                     return;
                 }
 
+                empty?.classList.add("hidden");
                 container?.classList.remove("hidden");
                 renderTable();
+
             } catch (err) {
                 loading?.classList.add("hidden");
                 if (errorContainer) {
@@ -538,6 +542,7 @@ import Layout from "../../layouts/Layout.astro";
                 } else {
                     renderTable();
                 }
+
                 showMessage("Asignación eliminada permanentemente.", false);
             } catch (error) {
                 showMessage(
@@ -548,6 +553,9 @@ import Layout from "../../layouts/Layout.astro";
         });
 
         loadRoutes();
+        connectAdminSocket(() => {
+            void loadRoutes();
+        });
     </script>
 
 </Layout>
