@@ -58,7 +58,7 @@ describe("CustomersManager", () => {
         render(<CustomersManager />);
 
         await screen.findByText("Carlos Hernández");
-        const deleteButtons = screen.getAllByRole("button", { name: "Eliminar" });
+        const deleteButtons = screen.getAllByRole("button", { name: /eliminar/i });
         await user.click(deleteButtons[0]);
 
         const dialog = screen.getByRole("dialog");
